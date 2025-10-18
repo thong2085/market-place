@@ -1,0 +1,137 @@
+Chọn Laravel + Next.js + MySQL là combo cực kỳ mạnh và chuyên nghiệp cho mô hình Marketplace handmade như HandViet, vì:
+•	Laravel xử lý backend cực ổn (Auth, API, file, mail, queue, role, cron, ...).
+•	Next.js hỗ trợ SEO tốt, SPA mượt mà, dễ triển khai frontend đẹp.
+•	MySQL rất hợp cho dữ liệu quan hệ (user – shop – sản phẩm – đơn hàng – chat).
+định hình mô hình chuẩn kiến trúc + flow + cấu trúc database, để bạn có thể bắt đầu setup dự án nhé 👇
+________________________________________
+🏗️ 1. Kiến trúc tổng thể
+📦 MadeByViet
+├── backend/ (Laravel 9)
+│   ├── app/
+│   │   ├── Models/ (User, Shop, Product, Order, Message...)
+│   │   ├── Http/
+│   │   │   ├── Controllers/ (API logic)
+│   │   │   ├── Requests/ (validate)
+│   ├── routes/api.php (REST API endpoints)
+│   ├── config/cors.php (cho phép Next.js)
+│   └── storage/uploads (media)
+│
+├── frontend/ (Next.js 15 + Tailwind)
+│   ├── app/ (Next App Router)
+│   ├── components/
+│   ├── pages/
+│   ├── lib/api.ts (axios client)
+│   ├── context/AuthContext.tsx
+│
+└── database/
+    └── migrations/
+Mô hình hoạt động:
+Next.js gọi API Laravel qua REST (/api/*).
+Laravel trả về JSON (JWT Auth).
+Next.js hiển thị UI, xử lý routing & SEO.
+________________________________________
+🔐 2. Luồng người dùng (User Flow)
+👩 Người mua (Buyer)
+1.	Đăng ký / đăng nhập.
+2.	Duyệt sản phẩm theo danh mục → xem chi tiết → thêm vào giỏ.
+3.	Thanh toán (COD / Momo / ZaloPay).
+4.	Theo dõi đơn hàng trong dashboard.
+5.	Chat với người bán.
+👨‍🎨 Người bán (Maker)
+1.	Đăng ký tài khoản → tạo shop riêng (tên, mô tả, logo).
+2.	Đăng sản phẩm (ảnh, mô tả, giá, tồn kho).
+3.	Quản lý đơn hàng (xác nhận, giao hàng, hoàn tất).
+4.	Chat với khách.
+5.	Thống kê doanh thu.
+🧑‍💼 Admin
+1.	Duyệt shop mới, kiểm duyệt sản phẩm.
+2.	Quản lý người dùng, đơn hàng.
+3.	Quản lý banner, blog, thống kê.
+________________________________________
+🧱 3. Cấu trúc Database (MySQL)
+(Mình thiết kế chuẩn hoá, dễ mở rộng)
+Bảng users
+Field	Type	Note
+id	bigint	PK
+name	varchar(255)	
+email	varchar(255)	unique
+password	varchar(255)	hashed
+role	enum('buyer','seller','admin')	phân quyền
+avatar	varchar(255)	ảnh đại diện
+created_at	timestamp	
+________________________________________
+Bảng shops
+Field	Type	Note
+id	bigint	PK
+user_id	bigint	FK → users.id
+name	varchar(255)	tên shop
+slug	varchar(255)	SEO friendly
+description	text	mô tả
+logo	varchar(255)	ảnh
+address	varchar(255)	địa chỉ
+is_approved	boolean	admin duyệt
+created_at	timestamp	
+________________________________________
+Bảng products
+Field	Type	Note
+id	bigint	PK
+shop_id	bigint	FK → shops.id
+name	varchar(255)	
+slug	varchar(255)	
+description	text	
+price	decimal(12,2)	
+stock	int	tồn kho
+category_id	bigint	FK → categories.id
+images	json	danh sách ảnh
+status	enum('active','inactive','pending')	
+created_at	timestamp	
+________________________________________
+Bảng categories
+| id | name | slug | parent_id | created_at |
+________________________________________
+Bảng orders
+Field	Type	Note
+id	bigint	PK
+buyer_id	bigint	FK → users.id
+seller_id	bigint	FK → users.id
+total_price	decimal(12,2)	
+payment_method	enum('cod','momo','zalopay')	
+status	enum('pending','confirmed','shipped','completed','cancelled')	
+created_at	timestamp	
+________________________________________
+Bảng order_items
+| order_id | product_id | quantity | price |
+________________________________________
+Bảng messages (Chat)
+Field	Type	Note
+id	bigint	PK
+sender_id	bigint	FK → users.id
+receiver_id	bigint	FK → users.id
+message	text	nội dung
+is_read	boolean	
+created_at	timestamp	
+________________________________________
+⚡ 4. Các package Laravel khuyến nghị
+Mục đích	Package
+Auth API	Laravel Sanctum / Passport
+Upload	Spatie Media Library / Storage::disk('public')
+API Response	Laravel Resource
+Validation	FormRequest
+Chat realtime	Laravel WebSockets / Pusher
+Queue / Mail	Laravel Horizon + Mailgun
+CORS	barryvdh/laravel-cors
+________________________________________
+🖥️ 5. Frontend (Next.js 15 + Tailwind)
+•	Pages:
+/, /shop/[slug], /product/[slug], /cart, /checkout, /dashboard, /chat, /admin
+•	State management: Zustand hoặc React Query.
+•	API client: axios baseURL Laravel API.
+•	SEO: metadata tags, sitemap, SSR render.
+________________________________________
+🔔 6. Tích hợp Telegram alert (tuỳ chọn)
+Laravel gửi tin nhắn Telegram khi có:
+•	Đơn hàng mới.
+•	Chat mới.
+•	Shop mới cần duyệt.
+→ Dùng laravel-notification-channels/telegram.
+

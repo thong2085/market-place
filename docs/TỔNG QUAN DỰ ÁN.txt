@@ -1,0 +1,35 @@
+
+🎨 Ý tưởng tổng thể – Marketplace Handmade Việt
+Tên gợi ý:
+👉 “MadeByViet” – nơi kết nối người thợ thủ công và người yêu handmade.
+(có thể chọn tên khác: HandViet, CraftHouse, Mộc Mạc, Tinh Tay Việt, tùy vibe muốn hướng đến)
+________________________________________
+💡 Mục tiêu chính
+Tạo một cộng đồng – marketplace dành riêng cho người làm và mua sản phẩm handmade, decor, quà tặng thủ công tại Việt Nam.
+Khác biệt với Shopee / Facebook:
+•	Giao diện “ấm áp, nghệ thuật”, tập trung vào người thợ và câu chuyện.
+•	Mỗi sản phẩm có thể kể “câu chuyện chế tác”.
+•	Có blog / workshop chia sẻ kinh nghiệm làm đồ handmade.
+________________________________________
+🧩 Các tính năng chính (MVP 1.0)
+Nhóm tính năng	Mô tả chi tiết
+🧍‍♀️ Người bán (Maker)	- Đăng ký tài khoản - Tạo “cửa hàng” riêng (logo, bio, liên kết mạng xã hội) - Đăng sản phẩm (ảnh, video, quy trình làm, giá, tồn kho) - Quản lý đơn hàng, tin nhắn
+🛍️ Người mua (Buyer)	- Duyệt sản phẩm theo danh mục (trang trí, đồ da, đồ gỗ, quà tặng…) - Tìm kiếm / lọc theo chất liệu, giá, khu vực - Thêm vào giỏ hàng, thanh toán (COD, Momo, ZaloPay) - Chat với người bán, để lại đánh giá
+💬 Chat Realtime	- Tích hợp Socket.io - Chat buyer ↔ seller - Bot Telegram alert khi có tin nhắn mới
+📦 Đơn hàng	- Tạo, cập nhật trạng thái (Chờ xác nhận → Đang làm → Giao hàng → Hoàn tất) - Gửi thông báo qua Telegram / Email
+🎭 Câu chuyện sản phẩm (điểm khác biệt)	- Cho phép người bán đăng “story” kèm hình ảnh quy trình chế tác. - Người dùng có thể follow maker.
+📰 Blog / Workshop (bản sau)	- Tin tức, hướng dẫn, bài chia sẻ về handmade - Đăng bài hướng dẫn “DIY” có hình / video
+🔐 Admin Dashboard	- Quản lý người dùng, đơn hàng, sản phẩm - Duyệt bài viết, kiểm duyệt nội dung - Quản lý banner, thống kê lượt truy cập
+________________________________________
+💰 Mô hình kiếm tiền
+•	Phí hoa hồng: 3–5% mỗi đơn hàng.
+•	Gói Premium Shop: hiển thị ưu tiên trên trang chủ.
+•	Quảng cáo banner / featured sản phẩm.
+•	Workshop trả phí / affiliate nguyên liệu handmade.
+________________________________________
+🧭 Hướng phát triển nâng cao (phiên bản 2.0)
+•	Tích hợp chatbot AI gợi ý sản phẩm theo sở thích.
+•	Cho phép in hóa đơn, quản lý kho cho người bán
+•	Marketplace API mở để cộng đồng tích hợp thêm dịch vụ khác (vận chuyển, thanh toán).
+________________________________________
+
